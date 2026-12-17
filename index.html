@@ -602,6 +602,13 @@ showReward(score);
     document.getElementById("recordButton").innerText = "録音開始";
 
     const blob = new Blob(audioChunks, { type: "audio/webm" });
+    const audioURL = URL.createObjectURL(blob);
+
+const audio = new Audio(audioURL);
+
+audio.controls = true;
+
+document.body.appendChild(audio);
     const reader = new FileReader();
 
     reader.onloadend = () => {
